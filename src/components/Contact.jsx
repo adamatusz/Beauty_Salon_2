@@ -56,6 +56,27 @@ const Contact = () => {
 		{ value: "facetreat", label: "Mikrodermabrazja" },
 		{ value: "other", label: "Other" },
 	];
+
+	const handleSubmit = async e => {
+		e.preventDefault();
+		const formData = new FormData(e.target);
+		try {
+			const response = await fetch("https://amkosmetologia.pl/mail.php", {
+				method: "POST",
+				body: formData,
+			});
+			const result = await response.text();
+			if (result === "success") {
+				alert("Wiadomość została wysłana!");
+				e.target.reset();
+			} else {
+				alert("Wystąpił błąd przy wysyłaniu wiadomości.");
+			}
+		} catch (error) {
+			alert(`Błąd sieci. Spróbuj ponownie później.', ${error.message}`);
+		}
+	};
+
 	return (
 		<article
 			id='contact'
@@ -66,13 +87,13 @@ const Contact = () => {
 					data-aos-delay='400'
 					className='text-center mb-16 relative'>
 					<div className='absolute -top-10 left-1/2 transform -translate-x-1/2 w-24 h-24 round-full bg-pink-100 opacity-30 z-0'></div>
-						<h1 className='text-3xl md:text-4xl font-bold text-gray-800 mb-4 relative z-10'>
-							Kontakt <span className='text-pink-600 '>Z Naszym Gabinetem</span>
-						</h1>
-						<p className='text-lg text-gray-600 max-w-2xl mx-auto relative z-10'>
-							Aliquid sed tempora nulla officia exercitationem magni reiciendis
-							voluptate neque reprehenderit.
-						</p>
+					<h1 className='text-3xl md:text-4xl font-bold text-gray-800 mb-4 relative z-10'>
+						Kontakt <span className='text-pink-600 '>Z Naszym Gabinetem</span>
+					</h1>
+					<p className='text-lg text-gray-600 max-w-2xl mx-auto relative z-10'>
+						Twoje piękno, nasza pasja. Zadzwoń, napisz, odwiedź, zapytaj. Zadbaj
+						o siebie z nami — czekamy na Ciebie każdego dnia!
+					</p>
 				</header>
 				<main className='flex flex-col lg:flex-row gap-12'>
 					<aside data-aos='fade-up' data-aos-delay='500' className='lg:w-2/5'>
@@ -112,11 +133,11 @@ const Contact = () => {
 							<h2 className='text-2xl font-bold text-gray-800 mb-6'>
 								Umów się na wizytę
 							</h2>
-							<form className='space-y-6'>
+							<form onSubmit={handleSubmit} className='space-y-6'>
 								<fieldset className='grid grid-cols-1 md:grid-cols-2 gap-6'>
 									<div>
 										<label className='block text-gray-700 font-medium mb-2'>
-											Imię i Nazwisko
+											Imię
 										</label>
 										<input
 											type='text'
@@ -201,19 +222,21 @@ const Contact = () => {
 						</div>
 					</section>
 				</main>
-				<figure data-aos='fade-up' data-aos-delay='600'
-                className="mt-16 bg-white rounded-2xl shadow-xl overflow-hidden">
-                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2538.1086929122425!2d19.434361976224622!3d50.494934784160215!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x471723bc78965d6f%3A0x1a0648c583dc93ed!2sZaparkowa%2058A%2C%2042-400%20Zawiercie!5e0!3m2!1spl!2spl!4v1754122661955!5m2!1spl!2spl"
-                    width="100%"
-                    height="450"
-                    style={{border:0}}
-                    allowFullScreen=""
-                    loading="lazy"
-                    title="Mapa dojazdu do gabinetu kosmetologicznego"
-                    className="rounded-2xl"
-                    aria-label="Map showing beauty saloon location">
-                    </iframe>
-                </figure>
+				<figure
+					data-aos='fade-up'
+					data-aos-delay='600'
+					className='mt-16 bg-white rounded-2xl shadow-xl overflow-hidden'>
+					<iframe
+						src='https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2538.1086929122425!2d19.434361976224622!3d50.494934784160215!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x471723bc78965d6f%3A0x1a0648c583dc93ed!2sZaparkowa%2058A%2C%2042-400%20Zawiercie!5e0!3m2!1spl!2spl!4v1754122661955!5m2!1spl!2spl'
+						width='100%'
+						height='450'
+						style={{ border: 0 }}
+						allowFullScreen=''
+						loading='lazy'
+						title='Mapa dojazdu do gabinetu kosmetologicznego'
+						className='rounded-2xl'
+						aria-label='Map showing beauty saloon location'></iframe>
+				</figure>
 			</div>
 		</article>
 	);

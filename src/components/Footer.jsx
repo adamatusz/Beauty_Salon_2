@@ -3,16 +3,24 @@ import { MdAccessTime, MdEmail, MdLocationOn, MdPhone } from "react-icons/md";
 
 const Footer = () => {
 	const socialLinks = [
-		{ icon: <FaFacebookF className='text-lg' />, label: "Facebook" },
-		{ icon: <FaInstagram className='text-lg' />, label: "Instagram" },
+		{
+			icon: <FaFacebookF className='text-lg' />,
+			label: "Facebook",
+			href: "https://www.facebook.com/profile.php?id=100094649514995",
+		},
+		{
+			icon: <FaInstagram className='text-lg' />,
+			label: "Instagram",
+			href: "https://www.instagram.com/amkosmetologia",
+		},
 	];
 	const quickLinks = [
-		{ text: "Home", href: "#" },
-		{ text: "About", href: "#about" },
-		{ text: "Our Services", href: "#services" },
-		{ text: "Our Specialist", href: "#specialists" },
-		{ text: "Contact Us", href: "#contact" },
-		{ text: "Book Appointment", href: "#appointment" },
+		{ text: "Strona główna", href: "#" },
+		{ text: "O Nas ", href: "#about" },
+		{ text: "Usługi", href: "#services" },
+		{ text: "Nasi Specjaliści", href: "#specialists" },
+		{ text: "Kontakt", href: "#contact" },
+		{ text: "Booksy-rezerwacja", href: "https://booksy.com/pl-pl/292112_kosmetologia-agnieszka-micka-matuszczyk_salon-kosmetyczny_12514_zawiercie?do=invite&_branch_match_id=1387489543725359811&utm_medium=profile_share_from_target_type&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXT07J0UvKz88urtRLzs%2FVT80zTwlJqfAoC06yrytKTUstKsrMS49PKsovL04tsnXOKMrPTQUAJokJ3zwAAAA%3D" },
 	];
 	const contactInfo = [
 		{
@@ -79,7 +87,7 @@ const Footer = () => {
 								{socialLinks.map((item, index) => (
 									<li key={index}>
 										<a
-											href='#'
+											href={item.href}
 											className='bg-gray-800 hover:bg-pink-600 w-10 h-10 rounded-full
                                     flex items-center justify-center transition'
 											aria-label={item.label}>

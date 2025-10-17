@@ -81,7 +81,7 @@ const Header = () => {
 				)}
 				<nav className='hidden md:block' aria-label='Appointment booking'>
 					<a
-						href='#appointment'
+						href='https://booksy.com/pl-pl/292112_kosmetologia-agnieszka-micka-matuszczyk_salon-kosmetyczny_12514_zawiercie?do=invite&_branch_match_id=1387489543725359811&utm_medium=profile_share_from_target_type&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXT07J0UvKz88urtRLzs%2FVT80zTwlJqfAoC06yrytKTUstKsrMS49PKsovL04tsnXOKMrPTQUAJokJ3zwAAAA%3D'
 						className='bg-pink-600 hover:bg-pink-700 text-white px-6 py-2 rounded-full transition-colors duration-200 shadow-md focus:outline-none focus:ring-2 focus:ring-pink-800 focus:ring-offset-2'>
 						Booksy
 					</a>

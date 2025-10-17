@@ -1,6 +1,6 @@
 import React from "react";
 import { FaAward, FaClinicMedical, FaHeart, FaUserMd } from "react-icons/fa";
-import aboutImage from "../assets/aboutImage.png";
+import aboutImage from "../assets/aboutImage2.png";
 
 const About = () => {
 	const stats = [

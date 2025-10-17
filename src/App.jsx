@@ -8,6 +8,7 @@ import About from "./components/About";
 import Specialists from "./components/Specialists";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import SocialSidebar from "./components/SocialSidebar";
 
 const App = () => {
 	useEffect(() => {
@@ -22,6 +23,7 @@ const App = () => {
 			<Specialists />
 			<Contact />
 			<Footer />
+			<SocialSidebar />
 		</div>
 	);
 };
