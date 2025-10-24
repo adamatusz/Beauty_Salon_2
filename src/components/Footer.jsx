@@ -1,7 +1,43 @@
+import { useState } from "react";
+
 import { FaClinicMedical, FaFacebookF, FaInstagram } from "react-icons/fa";
 import { MdAccessTime, MdEmail, MdLocationOn, MdPhone } from "react-icons/md";
 
 const Footer = () => {
+	const [email, setEmail] = useState("");
+	const [message, setMessage] = useState("");
+
+	const validateEmail = email => {
+		return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+	};
+
+	const handleSubmit = async e => {
+		e.preventDefault();
+		setMessage("");
+
+		if (!validateEmail(email)) {
+			setMessage("Podaj poprawny adres e-mail.");
+			return;
+		}
+		try {
+			const res = await fetch("http://localhost:5000/api/subscribe", {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({ email }),
+			});
+
+			const data = await res.json();
+			if (res.ok) {
+				setMessage(data.message);
+				setEmail("");
+			} else {
+				setMessage(data.message || "Coś poszło nie tak");
+			}
+		} catch {
+			setMessage("Błąd połączenia z serwerem");
+		}
+	};
+
 	const socialLinks = [
 		{
 			icon: <FaFacebookF className='text-lg' />,
@@ -20,7 +56,10 @@ const Footer = () => {
 		{ text: "Usługi", href: "#services" },
 		{ text: "Nasi Specjaliści", href: "#specialists" },
 		{ text: "Kontakt", href: "#contact" },
-		{ text: "Booksy-rezerwacja", href: "https://booksy.com/pl-pl/292112_kosmetologia-agnieszka-micka-matuszczyk_salon-kosmetyczny_12514_zawiercie?do=invite&_branch_match_id=1387489543725359811&utm_medium=profile_share_from_target_type&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXT07J0UvKz88urtRLzs%2FVT80zTwlJqfAoC06yrytKTUstKsrMS49PKsovL04tsnXOKMrPTQUAJokJ3zwAAAA%3D" },
+		{
+			text: "Booksy-rezerwacja",
+			href: "https://booksy.com/pl-pl/292112_kosmetologia-agnieszka-micka-matuszczyk_salon-kosmetyczny_12514_zawiercie?do=invite&_branch_match_id=1387489543725359811&utm_medium=profile_share_from_target_type&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXT07J0UvKz88urtRLzs%2FVT80zTwlJqfAoC06yrytKTUstKsrMS49PKsovL04tsnXOKMrPTQUAJokJ3zwAAAA%3D",
+		},
 	];
 	const contactInfo = [
 		{
@@ -143,6 +182,7 @@ const Footer = () => {
 							</p>
 						</div>
 						<form
+							onSubmit={handleSubmit}
 							className='flex flex-col sm:flex-row w-full lg:w-auto'
 							aria-label='Newsletter sub form'>
 							<label className='sr-only'>Twój adres email</label>
@@ -151,12 +191,17 @@ const Footer = () => {
 								placeholder='Podaj Twój adres email'
 								className='px-6 py-3 rounded-full bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-pink-500 mb-3 sm:mb-0 sm:mr-4 w-full'
 								required
+								value={email}
+								onChange={e => setEmail(e.target.value)}
 							/>
 							<button
 								type='submit'
 								className='bg-pink-600 hover:bg-pink-700 text-white px-8 py-3 rounded-full transition shadow-lg whitespace-nowrap'>
 								Zapisz Się
 							</button>
+							{message && (
+								<p className='text-gray-300 mt-3 sm:mt-0 sm:ml-4'>{message}</p>
+							)}
 						</form>
 					</div>
 				</section>

@@ -1,7 +1,7 @@
 import React from "react";
 import { FaMapMarkerAlt, FaPhoneAlt } from "react-icons/fa";
 import { FaClock, FaEnvelope } from "react-icons/fa6";
-import contactImg from "../assets/contactimg.png";
+import contactImg from "../assets/s4.png";
 
 const Contact = () => {
 	const contactItems = [
@@ -116,12 +116,12 @@ const Contact = () => {
 									</article>
 								))}
 							</address>
-							<figure className='mt-8 rounded-xl overflow-hidden shadow-md'>
+							<figure className='mt-8 rounded-xl overflow-hidden'>
 								<img
 									src={contactImg}
-									className='w-full h-48 object-cover hover:scale-105 transition-transform duration-500'
+									className='w-full h-48 object-scale-down hover:scale-105 transition-transform duration-500'
 									width='400'
-									height='200'
+									height='300'
 									loading='lazy'
 									alt='zabieg kosmetologiczny'
 								/>

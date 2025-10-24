@@ -1,6 +1,6 @@
 import React from "react";
 import { FaAward, FaClinicMedical, FaHeart, FaUserMd } from "react-icons/fa";
-import aboutImage from "../assets/aboutImage2.png";
+import aboutImage from "../assets/s2.png";
 
 const About = () => {
 	const stats = [
@@ -117,7 +117,9 @@ const About = () => {
 											<strong className='text-sm text-gray-800 font-bold'>
 												{item.value}
 											</strong>
-											<p className='text-sm text-gray-600'>{item.label}</p>
+											<p className='text-sm sm:text-2xs text-gray-600'>
+												{item.label}
+											</p>
 										</div>
 									</article>
 								))}
@@ -142,7 +144,11 @@ const About = () => {
 							<blockquote className='text-lg text-gray-700 mb-6'>
 								Piękno kobiety tkwi w jej blasku – w naturalnej harmonii, którą
 								pielęgnujemy z miłością i profesjonalizmem, aby każdy jej dzień
-								był pełen pewności, zdrowia i promiennego uśmiechu. Naszym celem jest wydobycie tego światła, ukrytego wewnątrz, poprzez indywidualne podejście i troskę o każdy detal. Wierzymy, że prawdziwe piękno rozkwita wtedy, gdy łączy się wewnętrzną siłę z zewnętrzną świeżością i harmonią.
+								był pełen pewności, zdrowia i promiennego uśmiechu. Naszym celem
+								jest wydobycie tego światła, ukrytego wewnątrz, poprzez
+								indywidualne podejście i troskę o każdy detal. Wierzymy, że
+								prawdziwe piękno rozkwita wtedy, gdy łączy się wewnętrzną siłę z
+								zewnętrzną świeżością i harmonią.
 							</blockquote>
 							<figure className='flex items-center'>
 								<div className='w-12 h-12 rounded-full bg-pink-100 flex items-center justify-center mr-4'>

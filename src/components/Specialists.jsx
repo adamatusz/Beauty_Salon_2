@@ -1,6 +1,6 @@
-import SpecialistsImg from "../assets/specialistsImg.png";
-import SpecialistsImg1 from "../assets/specialistsImg1.png";
-import SpecialistsImg2 from "../assets/specialistsImg2.png";
+import SpecialistsImg from "../assets/s1.png";
+import SpecialistsImg1 from "../assets/k1.png";
+import SpecialistsImg2 from "../assets/m2.png";
 import { FaQuoteLeft, FaRegStar, FaStar } from "react-icons/fa6";
 
 const Specialists = () => {
