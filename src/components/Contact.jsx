@@ -1,7 +1,7 @@
 import React from "react";
 import { FaMapMarkerAlt, FaPhoneAlt } from "react-icons/fa";
 import { FaClock, FaEnvelope } from "react-icons/fa6";
-import contactImg from "../assets/s4.png";
+import contactImg from "../assets/s4.1.png";
 
 const Contact = () => {
 	const contactItems = [
